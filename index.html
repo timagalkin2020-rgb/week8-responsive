@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №8. Адаптивный макет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <h1 id="main-title">Валидация данных на стороне клиента</h1>
+        <p id="greeting" class="subtitle">Добро пожаловать! Наведите на меня курсор или нажмите на кнопку ниже.</p>
+    </header>
+
+    <main class="page-main">
+        <!-- Блок 1: Форма заказа обратного звонка (HTML5-валидация) -->
+        <section class="card form-section">
+            <h2>Форма заказа обратного звонка</h2>
+            <form id="callback-form" action="#" method="post">
+                <div class="field">
+                    <label for="cb-name">Имя:</label>
+                    <input type="text" id="cb-name" name="name" required minlength="2" maxlength="50" placeholder="Введите ваше имя">
+                </div>
+
+                <div class="field">
+                    <label for="cb-phone">Телефон:</label>
+                    <input type="tel" id="cb-phone" name="phone" required pattern="[0-9+\-\s]{10,18}" placeholder="+7 999 123-45-67" title="Введите телефон в формате +7 999 123-45-67">
+                </div>
+
+                <div class="field">
+                    <label for="cb-email">E-mail:</label>
+                    <input type="email" id="cb-email" name="email" required placeholder="example@mail.ru">
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="cb-time">Удобное время звонка:</label>
+                        <input type="time" id="cb-time" name="time" required min="09:00" max="20:00">
+                    </div>
+                    <div class="field">
+                        <label for="cb-date">Дата:</label>
+                        <input type="date" id="cb-date" name="date" required>
+                    </div>
+                </div>
+
+                <div class="field checkbox-field">
+                    <input type="checkbox" id="cb-agree" name="agree" required>
+                    <label for="cb-agree">Согласен на обработку данных</label>
+                </div>
+
+                <button type="submit" class="btn">Заказать звонок</button>
+            </form>
+        </section>
+
+        <!-- Блок 2: Вторая форма (кастомная валидация на чистом JS) -->
+        <section class="card form-section">
+            <h2>Форма обратной связи (JS-валидация)</h2>
+            <form id="feedback-form" novalidate>
+                <div class="field">
+                    <label for="fb-name">Ваше имя:</label>
+                    <input type="text" id="fb-name" name="name" placeholder="От 2 до 30 символов">
+                    <span class="error" id="error-fb-name"></span>
+                </div>
+
+                <div class="field">
+                    <label for="fb-email">E-mail:</label>
+                    <input type="text" id="fb-email" name="email" placeholder="example@mail.ru">
+                    <span class="error" id="error-fb-email"></span>
+                </div>
+
+                <div class="field">
+                    <label for="fb-age">Возраст:</label>
+                    <input type="text" id="fb-age" name="age" placeholder="От 18 до 100">
+                    <span class="error" id="error-fb-age"></span>
+                </div>
+
+                <div class="field">
+                    <label for="fb-message">Сообщение:</label>
+                    <textarea id="fb-message" name="message" rows="3" placeholder="Не менее 10 символов"></textarea>
+                    <span class="error" id="error-fb-message"></span>
+                </div>
+
+                <button type="submit" class="btn">Отправить</button>
+            </form>
+
+            <div id="output" class="output-box" style="display: none;">
+                <h3>Введённые данные:</h3>
+                <pre id="output-content"></pre>
+            </div>
+        </section>
+
+        <!-- Демонстрационный блок -->
+        <section class="card demo-section">
+            <h2>Демонстрация изменения CSS через JavaScript</h2>
+            <button id="style-toggle-btn" class="btn btn-secondary">Изменить стиль заголовка</button>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>&copy; 2026 Лабораторная работа №8. Адаптивность и деплой.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
